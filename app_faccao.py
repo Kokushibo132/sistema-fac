@@ -6,7 +6,7 @@ import random
 from datetime import datetime
 
 # ==========================================================
-# ⚙️ CONFIGURAÇÕES DA FACÇÃO NEMESIS (VERSÃO DEFINITIVA)
+# ⚙️ CONFIGURAÇÕES DA FACÇÃO NEMESIS (PAINEL EM ABAS)
 # ==========================================================
 NOME_FACCAO = "NEMESIS — PAINEL OFICIAL"
 
@@ -150,28 +150,24 @@ def publicar_hierarquia_discord():
 
 st.set_page_config(page_title=NOME_FACCAO, page_icon="🔱", layout="wide")
 
-# --- MENU LATERAL ---
-st.sidebar.title("🔱 NEMESIS")
-st.sidebar.caption("Lealdade, Respeito e Disciplina")
+st.title("🔱 NEMESIS — PAINEL OFICIAL")
+st.caption("Lealdade, Respeito e Disciplina")
 
-escolha = st.sidebar.radio(
-    "Navegação",
-    [
-        "1. Registro / Setagem",
-        "2. Meta de Farm & Rank",
-        "3. Calculadora & Vendas",
-        "4. Encomendas & Entregas",
-        "5. Registrar Ausência",
-        "6. Teste Tropa de Elite",
-        "7. Hierarquia, Regras & Uniforme",
-        "8. Painel da Liderança"
-    ]
-)
+tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
+    "📋 Registro",
+    "🌾 Farm & Rank",
+    "💰 Vendas & Preços",
+    "📦 Encomendas",
+    "✈️ Ausência",
+    "💀 Teste Elite",
+    "👑 Hierarquia & Regras",
+    "⚙️ Liderança"
+])
 
 # ==========================================================
 # 1. REGISTRO / SETAGEM
 # ==========================================================
-if escolha.startswith("1."):
+with tab1:
     st.header("📋 Solicitação de Registro — NEMESIS")
     with st.form("form_registro"):
         nome_rp = st.text_input("Nome Completo no RP")
@@ -188,3 +184,6 @@ if escolha.startswith("1."):
                 msg_reg = f"**Nome:** [{passaporte}] {nome_rp}\n**Discord:** {discord_user}\n**Recrutador:** {recrutador or 'Não informado'}\n**Status:** Aguardando Aprovação (❌ Sem Registro)"
                 enviar_discord(WEBHOOK_REGISTRO, "📋 Novo Pedido de Registro — NEMESIS", msg_reg, 15844367)
                 enviar_discord(WEBHOOK_APROVAR_REGISTRO, "⏳ Ficha Pendente para Aprovação", msg_reg, 15105570)
+                st.success("Ficha enviada! Aguarde a liderança aprovar.")
+
+    st.subheader("Membros Setados na Facção")

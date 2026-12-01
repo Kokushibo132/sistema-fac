@@ -1,12 +1,11 @@
 import streamlit as st
 import sqlite3
-import pandas as pd
 import requests
 import random
 from datetime import datetime
 
 # ==========================================================
-# ⚙️ CONFIGURAÇÕES DA FACÇÃO NEMESIS
+# ⚙️ CONFIGURAÇÕES DA FACÇÃO NEMESIS (V2.0 BLINDADA)
 # ==========================================================
 NOME_FACCAO = "NEMESIS — PAINEL OFICIAL"
 
@@ -108,7 +107,7 @@ def enviar_discord(webhook_url, titulo, descricao, cor=3447003, mencionar_todos=
         }]
     }
     try:
-        requests.post(webhook_url, json=payload)
+        requests.post(webhook_url, json=payload, timeout=5)
     except Exception:
         pass
 
@@ -151,7 +150,7 @@ def publicar_hierarquia_discord():
 st.set_page_config(page_title=NOME_FACCAO, page_icon="🔱", layout="wide")
 
 st.title("🔱 NEMESIS — PAINEL OFICIAL")
-st.caption("Lealdade, Respeito e Disciplina")
+st.caption("Lealdade, Respeito e Disciplina • v2.0 Online")
 
 tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
     "📋 Registro",
@@ -168,22 +167,22 @@ tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
 # 1. REGISTRO / SETAGEM
 # ==========================================================
 with tab1:
-    st.header("📋 Solicitação de Registro — NEMESIS")
-    with st.form("form_registro"):
-        nome_rp = st.text_input("Nome Completo no RP")
-        passaporte = st.text_input("Passaporte (ID)")
-        discord_user = st.text_input("Seu @ do Discord")
-        recrutador = st.text_input("Quem recrutou você? (Nome/ID)")
-        if st.form_submit_button("Enviar Registro"):
-            if not nome_rp or not passaporte:
-                st.error("Preencha Nome e Passaporte.")
-            else:
-                c.execute("INSERT INTO membros (nome_rp, passaporte, discord_user, recrutador, cargo, status) VALUES (?, ?, ?, ?, '❌ Sem Registro', 'Pendente')",
-                          (nome_rp, passaporte, discord_user, recrutador))
-                conn.commit()
-                msg_reg = f"**Nome:** [{passaporte}] {nome_rp}\n**Discord:** {discord_user}\n**Recrutador:** {recrutador or 'Não informado'}\n**Status:** Aguardando Aprovação (❌ Sem Registro)"
-                enviar_discord(WEBHOOK_REGISTRO, "📋 Novo Pedido de Registro — NEMESIS", msg_reg, 15844367)
-                enviar_discord(WEBHOOK_APROVAR_REGISTRO, "⏳ Ficha Pendente para Aprovação", msg_reg, 15105570)
-                st.success("Ficha enviada! Aguarde a liderança aprovar.")
+    try:
+        st.header("📋 Solicitação de Registro — NEMESIS")
+        with st.form("form_registro"):
+            nome_rp = st.text_input("Nome Completo no RP")
+            passaporte = st.text_input("Passaporte (ID)")
+            discord_user = st.text_input("Seu @ do Discord")
+            recrutador = st.text_input("Quem recrutou você? (Nome/ID)")
+            if st.form_submit_button("Enviar Registro"):
+                if not nome_rp or not passaporte:
+                    st.error("Preencha Nome e Passaporte.")
+                else:
+                    c.execute("INSERT INTO membros (nome_rp, passaporte, discord_user, recrutador, cargo, status) VALUES (?, ?, ?, ?, '❌ Sem Registro', 'Pendente')",
+                              (nome_rp, passaporte, discord_user, recrutador))
+                    conn.commit()
+                    msg_reg = f"**Nome:** [{passaporte}] {nome_rp}\n**Discord:** {discord_user}\n**Recrutador:** {recrutador or 'Não informado'}\n**Status:** Aguardando Aprovação (❌ Sem Registro)"
+                    enviar_discord(WEBHOOK_REGISTRO, "📋 Novo Pedido de Registro — NEMESIS", msg_reg, 15844367)
+                    enviar_discord(WEBHOOK_APROVAR_REGISTRO, "⏳ Ficha Pendente para Aprovação", msg_reg, 15105570)
+                    st.success("Ficha enviada! Aguarde a liderança aprovar.")
 
-    st.subheader("Membros Setados na Facção")

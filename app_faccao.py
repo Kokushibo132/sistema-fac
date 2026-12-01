@@ -6,7 +6,7 @@ import random
 from datetime import datetime
 
 # ==========================================================
-# ⚙️ CONFIGURAÇÕES DA FACÇÃO NEMESIS (100% PREENCHIDO)
+# ⚙️ CONFIGURAÇÕES DA FACÇÃO NEMESIS (100% CORRIGIDO)
 # ==========================================================
 NOME_FACCAO = "NEMESIS — PAINEL OFICIAL"
 
@@ -22,23 +22,23 @@ CATALOGO = {
 }
 
 # --- TODOS OS 17 WEBHOOKS DO DISCORD ---
-WEBHOOK_REGISTRO = "https://discord.com/api/webhooks/1577351897143054386/8PQyV7n-rfZluDIlPm3tu8GRe7WZfA15w6tKOwog1XagC9e0W3Ol-p4gtUZ8ukIZYCv6"
-WEBHOOK_APROVAR_REGISTRO = "https://discord.com/api/webhooks/1577352362316796087/_OBMvvMvTnlzepjLpe4cjqHwPisZmw9T6Wz_ngaRewWWG-JpYgaNrvOKghgFiz1hwxOU"
-WEBHOOK_HIERARQUIA = "https://discord.com/api/webhooks/1577352784574025810/yDYobUgvJZtjRX0unBHJbp1E9sYdPo7fUoasDCrxUtyyQVbbHqB_BgGEq7oD1ZNa_T_C"
-WEBHOOK_BEM_VINDO = "https://discord.com/api/webhooks/1577352897841201355/KVVgnSGLRsaF2m_PErDVoh0uncEEv0xAY1KCU3PVBhyYGc1H09kpJIfylQR7LuyrnMrn"
-WEBHOOK_CALCULAR_VENDA = "https://discord.com/api/webhooks/1577353003848048751/feuMoa_J7X-gDKMTvpTqB9FCVgQwWtOx2ZJwfODIdgxOmBazrsRDBItnbGh8hLPWsMPd"
-WEBHOOK_AVISOS = "https://discord.com/api/webhooks/1577353162141081822/sTuWMIX121nnRwSW8JV_8qgRDki_jLl2J4GijZAbKT5eVXi1SYeyf4KUpuuUn1mha5b6"
-WEBHOOK_REGRAS = "https://discord.com/api/webhooks/1577353243430879252/eyhehzKjWzruCd2U1JD-0_RnX1JpJcdhwaNzLe2Bb1jlTCP0_nGkSaGVFFG52waxhbEj"
-WEBHOOK_RANK_RECRUTADORES = "https://discord.com/api/webhooks/1577353323747610695/aCVnHZ3HU3O82lCWYFtqoyHjKfsxo-6-WRNAA8oDNZivIv872laSo3BcdQcn6a1cxq80"
-WEBHOOK_RANK_FARMADORES = "https://discord.com/api/webhooks/1577353389308641393/6vxmUdKDlvEi7bhJMJXNszZQIKNL4Eg0RXEfaIvJznztKOPc8KT7walMD-QZqB78Vbn3"
-WEBHOOK_AUSENCIA = "https://discord.com/api/webhooks/1577353485635162176/fI6Fbkwe0ONvQ_k6J5zIfsGEG9pNBYjPBgQC65qTjDYc6z0worJ0ef82Al0EAjsWXnec"
-WEBHOOK_SORTEIOS = "https://discord.com/api/webhooks/1577353723229901024/YbrdjEABbP6CoBybgUaWMUbFLtrUsVnuPVKzUeTEOApTwteJiHOJRd80dHuQfrUTivXx"
-WEBHOOK_ADVERTENCIAS = "https://discord.com/api/webhooks/1577353793589219409/hwSSSjZJQnYeT40ND0y2FPxGFiq7hp484Ko2oSTPw8km8rWYBGtWB28rdKUll_jKuoJT"
-WEBHOOK_REGISTRAR_ENCOMENDAS = "https://discord.com/api/webhooks/1577354298919096411/viC3cqenbnzLbCKdlGGe6Cr8C3VTT4OeI46ZOuxx5mb535mdDDg5GQGo2gZomUJV2gnJ"
-WEBHOOK_REGISTRAR_VENDAS = "https://discord.com/api/webhooks/1577354401218170932/6I3QrMeeZUVfsSIsAqbtWUD51x_d5Ey8tVIwjpEshTjqhEC47BLECzIrwINrBlz2QuC-"
-WEBHOOK_ENTREGAR_ENCOMENDAS = "https://discord.com/api/webhooks/1577354480540717086/LuPYiX1UCGGxWr7z9Nan1Kei1oeipUc6lLgIuRCKSIV4zcmakXF6VtzTVG8t3tPAYqaH"
-WEBHOOK_ENVIAR_FARM = "https://discord.com/api/webhooks/1577354784267046982/vQQe4HMwUvCYBFTpiEooesAO8m27OGXxEqjlyr6-D3jqVDxXCTFJUvcjW9Xsb5bjwzo3"
-WEBHOOK_ENVIAR_AVISOS = "https://discord.com/api/webhooks/1577355053486833758/_Hmzft32cjHGmC-ADCOBqZveePKcmiVKrRCQ61mzzSw5vzlYaHBDA50CrCGYJH3cEz6t"
+WEBHOOK_REGISTRO = "https://discord.com"
+WEBHOOK_APROVAR_REGISTRO = "https://discord.com"
+WEBHOOK_HIERARQUIA = "https://discord.com"
+WEBHOOK_BEM_VINDO = "https://discord.com"
+WEBHOOK_CALCULAR_VENDA = "https://discord.com"
+WEBHOOK_AVISOS = "https://discord.com"
+WEBHOOK_REGRAS = "https://discord.com"
+WEBHOOK_RANK_RECRUTADORES = "https://discord.com"
+WEBHOOK_RANK_FARMADORES = "https://discord.com"
+WEBHOOK_AUSENCIA = "https://discord.com"
+WEBHOOK_SORTEIOS = "https://discord.com"
+WEBHOOK_ADVERTENCIAS = "https://discord.com"
+WEBHOOK_REGISTRAR_ENCOMENDAS = "https://discord.com"
+WEBHOOK_REGISTRAR_VENDAS = "https://discord.com"
+WEBHOOK_ENTREGAR_ENCOMENDAS = "https://discord.com"
+WEBHOOK_ENVIAR_FARM = "https://discord.com"
+WEBHOOK_ENVIAR_AVISOS = "https://discord.com"
 
 # --- TODOS OS CARGOS DA HIERARQUIA NEMESIS ---
 CARGOS_NEMESIS = [
@@ -150,7 +150,7 @@ def publicar_hierarquia_discord():
 
 st.set_page_config(page_title=NOME_FACCAO, page_icon="🔱", layout="wide")
 
-# --- MENU LATERAL ABERTO PARA TODOS ---
+# --- MENU LATERAL ---
 st.sidebar.title("🔱 NEMESIS")
 st.sidebar.caption("Lealdade, Respeito e Disciplina")
 
@@ -162,14 +162,14 @@ menus = [
     "✈️ Registrar Ausência",
     "💀 Teste Tropa de Elite",
     "👑 Hierarquia, Regras & Uniforme",
-    "⚙️ Painel da Liderança (Aprovar, Cargos, ADV, Avisos, Sorteio)"
+    "⚙️ Painel da Liderança"
 ]
 escolha = st.sidebar.radio("Navegação", menus)
 
 # ==========================================================
 # 1. REGISTRO / SETAGEM
 # ==========================================================
-if escolha == "📋 Registro / Setagem":
+if "Registro / Setagem" in escolha:
     st.header("📋 Solicitação de Registro — NEMESIS")
     with st.form("form_registro"):
         nome_rp = st.text_input("Nome Completo no RP")
@@ -185,3 +185,4 @@ if escolha == "📋 Registro / Setagem":
                 conn.commit()
                 msg_reg = f"**Nome:** [{passaporte}] {nome_rp}\n**Discord:** {discord_user}\n**Recrutador:** {recrutador or 'Não informado'}\n**Status:** Aguardando Aprovação (❌ Sem Registro)"
                 enviar_discord(WEBHOOK_REGISTRO, "📋 Novo Pedido de Registro — NEMESIS", msg_reg, 15844367)
+                enviar_discord(WEBHOOK_APROVAR_REGISTRO, "⏳ Ficha Pendente para Aprovação", msg_reg, 15105570)

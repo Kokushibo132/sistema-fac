@@ -6,17 +6,17 @@ import random
 from datetime import datetime
 
 # ==========================================================
-# ⚙️ CONFIGURAÇÕES DA FACÇÃO NEMESIS (100% CORRIGIDO)
+# ⚙️ CONFIGURAÇÕES DA FACÇÃO NEMESIS (VERSÃO DEFINITIVA)
 # ==========================================================
 NOME_FACCAO = "NEMESIS — PAINEL OFICIAL"
 
 # --- CATÁLOGO OFICIAL POR CATEGORIAS ---
 CATALOGO = {
-    "🧨 Munições": {
+    "Munições": {
         "Munição de Pistola": {"com_parceria": 500, "sem_parceria": 550},
         "Munição de SMG": {"com_parceria": 600, "sem_parceria": 650}
     },
-    "💊 Drogas / Pacotes": {
+    "Drogas / Pacotes": {
         "Pacote de Meth": {"com_parceria": 1000, "sem_parceria": 1125}
     }
 }
@@ -58,7 +58,7 @@ CARGOS_NEMESIS = [
 ]
 
 # --- REGRAS OFICIAIS NEMESIS ---
-REGRAS_TEXTO = """# NEMESIS — REGRAS DA FACÇÃO
+REGRAS_TEXTO = """### NEMESIS — REGRAS DA FACÇÃO
 
 **1. Respeito**
 - Respeitar todos os membros e a hierarquia.
@@ -150,26 +150,28 @@ def publicar_hierarquia_discord():
 
 st.set_page_config(page_title=NOME_FACCAO, page_icon="🔱", layout="wide")
 
-# --- MENU LATERAL ---
+# --- MENU LATERAL SEM EMOJIS QUE TRAVAM ---
 st.sidebar.title("🔱 NEMESIS")
 st.sidebar.caption("Lealdade, Respeito e Disciplina")
 
-menus = [
-    "📋 Registro / Setagem",
-    "🌾 Meta de Farm & Rank",
-    "💰 Calculadora & Registro de Vendas",
-    "📦 Encomendas & Entregas",
-    "✈️ Registrar Ausência",
-    "💀 Teste Tropa de Elite",
-    "👑 Hierarquia, Regras & Uniforme",
-    "⚙️ Painel da Liderança"
-]
-escolha = st.sidebar.radio("Navegação", menus)
+escolha = st.sidebar.radio(
+    "Navegação",
+    [
+        "1. Registro / Setagem",
+        "2. Meta de Farm & Rank",
+        "3. Calculadora & Vendas",
+        "4. Encomendas & Entregas",
+        "5. Registrar Ausência",
+        "6. Teste Tropa de Elite",
+        "7. Hierarquia, Regras & Uniforme",
+        "8. Painel da Liderança"
+    ]
+)
 
 # ==========================================================
 # 1. REGISTRO / SETAGEM
 # ==========================================================
-if "Registro / Setagem" in escolha:
+if escolha.startswith("1."):
     st.header("📋 Solicitação de Registro — NEMESIS")
     with st.form("form_registro"):
         nome_rp = st.text_input("Nome Completo no RP")

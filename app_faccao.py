@@ -6,7 +6,7 @@ import random
 from datetime import datetime
 
 # ==========================================================
-# ⚙️ CONFIGURAÇÕES DA FACÇÃO NEMESIS (PAINEL EM ABAS)
+# ⚙️ CONFIGURAÇÕES DA FACÇÃO NEMESIS
 # ==========================================================
 NOME_FACCAO = "NEMESIS — PAINEL OFICIAL"
 

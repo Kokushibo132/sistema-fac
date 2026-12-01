@@ -150,7 +150,7 @@ def publicar_hierarquia_discord():
 
 st.set_page_config(page_title=NOME_FACCAO, page_icon="🔱", layout="wide")
 
-# --- MENU LATERAL SEM EMOJIS QUE TRAVAM ---
+# --- MENU LATERAL ---
 st.sidebar.title("🔱 NEMESIS")
 st.sidebar.caption("Lealdade, Respeito e Disciplina")
 

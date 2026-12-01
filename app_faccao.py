@@ -5,7 +5,7 @@ import random
 from datetime import datetime
 
 # ==========================================================
-# ⚙️ CONFIGURAÇÕES DA FACÇÃO NEMESIS (V2.0 BLINDADA)
+# ⚙️ CONFIGURAÇÕES DA FACÇÃO NEMESIS (V3.0 FINAL)
 # ==========================================================
 NOME_FACCAO = "NEMESIS — PAINEL OFICIAL"
 
@@ -92,8 +92,10 @@ REGRAS_TEXTO = """### NEMESIS — REGRAS DA FACÇÃO
 **O descumprimento das regras poderá resultar em punições, conforme a gravidade da situação.**
 
 **NEMESIS — LEALDADE, RESPEITO E DISCIPLINA.**"""
-# ==========================================================
 
+# ==========================================================
+# FUNÇÕES AUXILIARES E BANCO DE DADOS
+# ==========================================================
 def enviar_discord(webhook_url, titulo, descricao, cor=3447003, mencionar_todos=False):
     if not webhook_url or not webhook_url.startswith("http"):
         return
@@ -111,7 +113,6 @@ def enviar_discord(webhook_url, titulo, descricao, cor=3447003, mencionar_todos=
     except Exception:
         pass
 
-# --- BANCO DE DADOS LOCAL ---
 conn = sqlite3.connect("nemesis_db.sqlite", check_same_thread=False)
 c = conn.cursor()
 c.execute("CREATE TABLE IF NOT EXISTS membros (id INTEGER PRIMARY KEY AUTOINCREMENT, nome_rp TEXT, passaporte TEXT, discord_user TEXT, recrutador TEXT, cargo TEXT, status TEXT)")
@@ -147,10 +148,13 @@ def publicar_hierarquia_discord():
             linhas.append(f"**{cargo}**\n*Vago*\n")
     enviar_discord(WEBHOOK_HIERARQUIA, "👑 HIERARQUIA OFICIAL — NEMESIS", "\n".join(linhas), 15844367)
 
+# ==========================================================
+# INTERFACE DO APLICATIVO
+# ==========================================================
 st.set_page_config(page_title=NOME_FACCAO, page_icon="🔱", layout="wide")
 
 st.title("🔱 NEMESIS — PAINEL OFICIAL")
-st.caption("Lealdade, Respeito e Disciplina • v2.0 Online")
+st.caption("Lealdade, Respeito e Disciplina • v3.0 Online")
 
 tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
     "📋 Registro",
@@ -163,26 +167,23 @@ tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
     "⚙️ Liderança"
 ])
 
-# ==========================================================
-# 1. REGISTRO / SETAGEM
-# ==========================================================
+# 1. REGISTRO
 with tab1:
-    try:
-        st.header("📋 Solicitação de Registro — NEMESIS")
-        with st.form("form_registro"):
-            nome_rp = st.text_input("Nome Completo no RP")
-            passaporte = st.text_input("Passaporte (ID)")
-            discord_user = st.text_input("Seu @ do Discord")
-            recrutador = st.text_input("Quem recrutou você? (Nome/ID)")
-            if st.form_submit_button("Enviar Registro"):
-                if not nome_rp or not passaporte:
-                    st.error("Preencha Nome e Passaporte.")
-                else:
-                    c.execute("INSERT INTO membros (nome_rp, passaporte, discord_user, recrutador, cargo, status) VALUES (?, ?, ?, ?, '❌ Sem Registro', 'Pendente')",
-                              (nome_rp, passaporte, discord_user, recrutador))
-                    conn.commit()
-                    msg_reg = f"**Nome:** [{passaporte}] {nome_rp}\n**Discord:** {discord_user}\n**Recrutador:** {recrutador or 'Não informado'}\n**Status:** Aguardando Aprovação (❌ Sem Registro)"
-                    enviar_discord(WEBHOOK_REGISTRO, "📋 Novo Pedido de Registro — NEMESIS", msg_reg, 15844367)
-                    enviar_discord(WEBHOOK_APROVAR_REGISTRO, "⏳ Ficha Pendente para Aprovação", msg_reg, 15105570)
-                    st.success("Ficha enviada! Aguarde a liderança aprovar.")
+    st.header("📋 Solicitação de Registro — NEMESIS")
+    with st.form("form_registro"):
+        nome_rp = st.text_input("Nome Completo no RP")
+        passaporte = st.text_input("Passaporte (ID)")
+        discord_user = st.text_input("Seu @ do Discord")
+        recrutador = st.text_input("Quem recrutou você? (Nome/ID)")
+        if st.form_submit_button("Enviar Registro"):
+            if not nome_rp or not passaporte:
+                st.error("Preencha Nome e Passaporte.")
+            else:
+                c.execute("INSERT INTO membros (nome_rp, passaporte, discord_user, recrutador, cargo, status) VALUES (?, ?, ?, ?, '❌ Sem Registro', 'Pendente')",
+                          (nome_rp, passaporte, discord_user, recrutador))
+                conn.commit()
+                msg_reg = f"**Nome:** [{passaporte}] {nome_rp}\n**Discord:** {discord_user}\n**Recrutador:** {recrutador or 'Não informado'}\n**Status:** Aguardando Aprovação (❌ Sem Registro)"
+                enviar_discord(WEBHOOK_REGISTRO, "📋 Novo Pedido de Registro — NEMESIS", msg_reg, 15844367)
+                enviar_discord(WEBHOOK_APROVAR_REGISTRO, "⏳ Ficha Pendente para Aprovação", msg_reg, 15105570)
+                st.success("Ficha enviada! Aguarde a liderança aprovar.")
 

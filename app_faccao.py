@@ -5,11 +5,10 @@ import random
 from datetime import datetime
 
 # ==========================================================
-# ⚙️ CONFIGURAÇÕES DA FACÇÃO NEMESIS (V3.0 FINAL)
+# CONFIGURAÇÕES DA FACÇÃO NEMESIS
 # ==========================================================
 NOME_FACCAO = "NEMESIS — PAINEL OFICIAL"
 
-# --- CATÁLOGO OFICIAL POR CATEGORIAS ---
 CATALOGO = {
     "Munições": {
         "Munição de Pistola": {"com_parceria": 500, "sem_parceria": 550},
@@ -20,7 +19,6 @@ CATALOGO = {
     }
 }
 
-# --- TODOS OS 17 WEBHOOKS DO DISCORD ---
 WEBHOOK_REGISTRO = "https://discord.com"
 WEBHOOK_APROVAR_REGISTRO = "https://discord.com"
 WEBHOOK_HIERARQUIA = "https://discord.com"
@@ -39,7 +37,6 @@ WEBHOOK_ENTREGAR_ENCOMENDAS = "https://discord.com"
 WEBHOOK_ENVIAR_FARM = "https://discord.com"
 WEBHOOK_ENVIAR_AVISOS = "https://discord.com"
 
-# --- TODOS OS CARGOS DA HIERARQUIA NEMESIS ---
 CARGOS_NEMESIS = [
     "👑 Líder 00",
     "🔱 Líder 01",
@@ -56,7 +53,6 @@ CARGOS_NEMESIS = [
     "❌ Sem Registro"
 ]
 
-# --- REGRAS OFICIAIS NEMESIS ---
 REGRAS_TEXTO = """### NEMESIS — REGRAS DA FACÇÃO
 
 **1. Respeito**
@@ -154,7 +150,7 @@ def publicar_hierarquia_discord():
 st.set_page_config(page_title=NOME_FACCAO, page_icon="🔱", layout="wide")
 
 st.title("🔱 NEMESIS — PAINEL OFICIAL")
-st.caption("Lealdade, Respeito e Disciplina • v3.0 Online")
+st.caption("Lealdade, Respeito e Disciplina • Sistema Ativo")
 
 tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
     "📋 Registro",
@@ -187,3 +183,5 @@ with tab1:
                 enviar_discord(WEBHOOK_APROVAR_REGISTRO, "⏳ Ficha Pendente para Aprovação", msg_reg, 15105570)
                 st.success("Ficha enviada! Aguarde a liderança aprovar.")
 
+    st.subheader("Membros Setados na Facção")
+    aprovados_lista = c.execute("SELECT passaporte, nome_rp, cargo, discord_user, recrutador FROM membros WHERE status='Aprovado'").fetchall()
